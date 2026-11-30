@@ -1,0 +1,39 @@
+<!DOCTYPE html> 
+<!-- This is the OFFLINE PAGE. The service worker (public/sw.js) shows this page when the device has no internet connection.
+I wrote its CSS inside the file on purpose, so it still looks styled even when nothing else can be downloaded. -->
+
+<!--here is the general set up-->
+<html lang="en"> <!-- the  start of the page -->
+
+<head> <!-- information about the page -->
+
+<meta charset="utf-8"> <!-- encoding -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- mobile scaling -->
+
+     <!-- browser tab title -->
+<title>Offline | UCC IT Portal
+
+</title> 
+
+<style> /* inline CSS so the page is styled even with no network */
+ 
+/* centred crimson screen with gold text (portal colours) */
+
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:system-ui,Arial,sans-serif;background:#5a1515;color:#e2ad42;text-align:center;padding:1rem} 
+
+button{background:#e2ad42;color:#5a1515;border:0;padding:.8rem 1.5rem;border-radius:8px;font-size:1rem;cursor:pointer} /* retry button */
+
+</style>
+
+</head>
+
+<body> <!-- all the visible part of the page -->
+
+<h1>📡 You're offline</h1> <!-- offline message with the little icon -->
+<p>The UCC IT Portal needs an internet connection for this page.</p> <!-- the explanation -->
+<button onclick="location.reload()">Try again</button> <!-- telling to try and reload when it is back online -->
+
+</body>
+
+</html>

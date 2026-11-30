@@ -1,0 +1,578 @@
+/* This is the stylesheet for the whole portal. The top part is my Assignment 2 stylesheet (crimson and gold theme,
+cards, buttons, forms, tables, responsive layout). The part at the bottom, marked NEW IN THE MAJOR PROJECT, is what we added for the
+Email floating action button (FAB), the social media page layout and the installed-app tweaks. 
+As mentioned in Assignment 2, I tried doing my style sheet a different way by using define reusable colour and shadow variables for the entire stylesheet.
+Normally I would be typing the colors I want to use but Ive adopted a new style by declacring a root with variables so I can just type the name instead.
+The variable way is way faster and easier than typing the colour name formats **/
+  
+
+:root {
+    
+    --navyblue: #142b4a;/** for navy blue #142b4a*/
+   
+    --theskyisblue: #3075b2;/** for a sky blue colour #3075b2*/
+    
+    --RichGold: #e2ad42;/** for gold #e2ad42*/
+    
+    --darkdarkblue: #243247;/** for a dark blue #243247 */
+    
+    --ashadeofgrey: #65758b;/** for grey #65758b*/
+   
+    --justwhite: #ffffff;/** as it  said, just white #ffffff*/
+   
+    --whitebackground: #f3f6fa;/** white for my webpage backgrounds #f3f6fa*/
+    
+    --whiteFortheBorder: #dce4ed;/** white for some of the border #dce4ed*/
+    
+    --crimson: #5a1515;/** for crimson #a52b36*/
+    
+    --mylastnameisGreen: #176b45;/** for Green, like my last name #176b45*/
+    
+    --CastingShadows: 0 12px 32px rgba(220, 20, 60, 0.2);/** this is for a another tone of red*/
+}
+
+/** general sizing for webpage including the width and height*/
+* { box-sizing: border-box; }
+
+/** here is the style for the background, the default font, text color, spacing etc*/
+body { 
+    margin: 0; 
+    background: var(--whitebackground); 
+    color: var(--darkdarkblue); 
+    font-family: Arial, Helvetica, sans-serif; 
+    line-height: 1.6; }
+
+/** colour for the navigation and interactable features like*/
+a { 
+    color: var(--theskyisblue); 
+    text-decoration: none; }
+/* basically underlines the links when you hover over them*/
+a:hover { 
+    text-decoration: underline; }
+
+/* THIS SECTION DEALS WITH THE NAVIGATION AND THE HEADER */
+
+/** this keeps the page content in a centered position*/
+.container { 
+    width: min(1120px, calc(100% - 40px)); 
+    margin: 0 auto; }
+
+/* background color for for the header which has my RchGold border at the bottom*/
+.site-header { 
+    background: linear-gradient(120deg, #5a1515, #5a1515, #5a1515, #5a1515, #5a1515, #963d18, #e2ad42); 
+    color: white; 
+    border-bottom: 4px solid var(--RichGold); }
+
+/* this organize the navigation links and the department name that you see on the header*/
+.header-inner { 
+    min-height: 78px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    gap: 25px; }
+
+/* Set the visual layout and appearance for the It departement brand in the header. */
+.brand { 
+    color: #e2ad42; 
+    font-size: 1.19rem; 
+    font-weight: 800; 
+    line-height: 1.2; 
+    border: 0; 
+    border-radius: 7px; 
+    padding: 11px 17px; 
+    background: transparent;  
+    cursor: pointer; }
+
+.brand:hover {
+    background: linear-gradient(120deg,  #5a1515, #5a1515, #5a1515, #5a1515, #5a1515, #963d18, #e2ad42); 
+    color: #e2ad42; 
+    text-decoration: none; }
+    
+
+/* for the it department name under the main header. */
+.brand span { 
+    display: block; 
+    color: #e2ad42; 
+    position: relative;
+    top: -6px;
+    margin-left: 75px;
+    font-size: 0.85rem; 
+    font-weight: 400; 
+    letter-spacing: .08em; }
+
+/* this aligns the navigation links in a row. They can wrap under if there is alot. */
+.main-nav { 
+    display: flex; 
+    align-items: center; 
+    gap: 19px; 
+    flex-wrap: wrap; }
+
+/* this is for the color, style and size of the header navigation links. */
+.main-nav a { 
+    color: #e2ad42; 
+    font-size: .9rem;
+    display: inline-block;
+    text-decoration: none;
+    background: transparent;
+    padding: 8px 14px;
+    border-radius: 5px;
+    margin: 3px;
+    transition: 0.3s ease; }
+
+/** the mouse hover style for my header navigation links*/
+.main-nav a:hover { 
+    background: linear-gradient(120deg,  #5a1515, #5a1515, #5a1515, #5a1515, #5a1515, #963d18, #e2ad42); 
+    color: #e2ad42; }
+  
+
+/* this organize the spacing around the content on each of the pages */
+.page-content { 
+    min-height: calc(100vh - 160px); 
+    padding-top: 38px; 
+    padding-bottom: 65px; }
+
+/*THIS SECTION IS FOR THE WEBPAGE HOME PANEL, HEADINGS AND THE BUTTONS*/
+
+/** for the homepage welcome panel and the shadows behind the boxes*/
+.hero { 
+    padding: clamp(35px, 7vw, 78px); 
+    border-radius: 18px;
+    color: #5a1515; 
+    background: white; 
+    box-shadow: var(--CastingShadows); 
+    border-left: 4px solid var(--RichGold); }
+
+/** for the homepage heading size and how it adjusts to the screen*/
+.hero h1 { 
+    max-width: 760px; 
+    margin: 8px 0 15px; 
+    font-size: clamp(2rem, 5vw, 3.5rem); 
+    line-height: 1.1; }
+
+/* for the colour and width of the text in the main panel. */
+.hero p { 
+    max-width: 680px; 
+    color: #5a1515; }
+
+/* for labels above the headings. */
+.eyebrow { 
+    margin: 0 0 7px; 
+    color: #5a1515; 
+    text-transform: uppercase; 
+    font-size: .75rem; 
+    font-weight: 800; 
+    letter-spacing: .13em; }
+
+/* this is for the small heading on the main panel. */
+.hero .eyebrow { 
+    color: var(--crimson); }
+
+/* organize the homepage buttons and the spaces that are between them */
+.hero-actions { 
+    display: flex; 
+    gap: 12px; 
+    flex-wrap: wrap; 
+    margin-top: 25px; }
+
+/* general button style for the staff login, contact HOD and the Admissions pages in the portal. */
+.button { 
+    display: inline-block; 
+    border: 0; 
+    border-radius: 7px; 
+    padding: 11px 17px; 
+    background: var(--RichGold); 
+    color: #5a1515; 
+    font-weight: 700; 
+    cursor: pointer; 
+    font-size: .95rem; }
+
+/* this is for when you hover the mouse over the staff login, contact HOD and the Admission buttons it changes to a new color. */
+.button:hover { 
+    background: linear-gradient(120deg,  #5a1515, #5a1515, #5a1515, #5a1515, #5a1515, #963d18, #e2ad42); 
+    color: #e2ad42; 
+    text-decoration: none; }
+
+/* this is the Admissions button on the homepage main panel colors and background */
+.hero .button { 
+    background: var(--RichGold); 
+    color: #5a1515; 
+    font-weight: 700; 
+    cursor: pointer; 
+    font-size: .95rem; }
+
+/* this is for when you hover the mouse over the clickable main panel buttons it changes color "Explore Our Courses" and "Admissions" */
+
+.hero .button:hover { 
+    border: 1px solid #dbe7f3; 
+    background: linear-gradient(120deg,  #5a1515, #5a1515, #5a1515, #5a1515, #5a1515, #963d18, #e2ad42); 
+    color: #e2ad42; 
+    text-decoration: none; }
+
+/* for the cancel button when adding courses and staff members */
+.button-light { 
+    background: #e2ad42; 
+    color: var(--crimson); 
+    border: 1px solid #e2ad42;
+    text-align: center; }
+
+/* the max width of the buttons*/
+.full-width { width: 100%; }
+
+/* THIS SECTION IS FOR HOW THE INFORMATION IN THE COLUMNS ARE ARRANGED AND HOW THE CONTENT CARDS WILL APPEARR */
+
+/** layout and spacing of the grid between the cards*/
+.grid { display: grid; gap: 22px; margin-top: 28px; }
+
+/** 3 content cards can be displayed accross the larger screens */
+.grid.three { 
+    grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/** this is for the forms and cards background, spacing, shadow, and the border*/
+.card, 
+.form-card { 
+    background: var(--justwhite); 
+    border: 1px solid var(--whiteFortheBorder); 
+    border-radius: 12px; padding: 23px; 
+    box-shadow: var(--CastingShadows); 
+    border-left: 4px solid var(--RichGold); }
+
+/** this is for the headings on the content cards */
+.card h2 { 
+    margin-top: 8px; 
+    color: var(--crimson); 
+    font-size: 1.2rem; }
+
+/** this is a softer color i used for the card descriptions */
+.card p { color: var(--ashadeofgrey); }
+
+  /** THIS SECTION IS FOR THE PAGE TITLES, BADGES, LABELS, AND THE STAFF DETAILS FOR THE PORTAL*/
+
+/** spacing around the main headings on each page. */
+.page-heading { 
+    margin: 10px 0 25px; }
+
+/** for the main page title style */
+.page-heading h1 { 
+    margin: 0; color: var(--crimson); 
+    font-size: clamp(1.8rem, 4vw, 2.6rem); }
+
+/** the color for the words that appear under the page title. Im talking the descriptive sentences or texts */
+.page-heading > p:not(.eyebrow) { 
+    
+    color: var(--crimson); }
+
+/* this is for page headings that will have its related function or action on the other side of it*/
+.split-heading { 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    gap: 15px; }
+
+/**this is for the small labels that will highlight the course and other details*/
+.badge { 
+    display: inline-block; 
+    padding: 4px 9px; 
+    border-radius: 5px; 
+    color: var(--crimson); 
+    background: #e2ad42; 
+    font-weight: 800; 
+    font-size: .8rem; }
+
+ /** this is for the max width of the content cards*/
+.detail-card { max-width: 850px; }
+
+  /** this is used for organizing and setting the size of the staff profile photos*/
+.staff-photo { 
+    
+    width: 100%; 
+    height: 220px; 
+    object-fit: cover; 
+    border-radius: 8px; 
+    background: #edf2f7; }
+
+    /* this part is for the IT placeholder I set when there is no staff member photo "IT LECTURER" */
+.photo-placeholder { 
+    
+    display: grid; 
+    place-items: center; 
+    width: 100%; height: 150px; 
+    border-radius: 8px;
+    border-left: 4px solid var(--RichGold);
+    background: #e2ad42; 
+    color: var(--crimson); 
+    font-weight: 800; 
+    font-size: 2rem; }
+
+    /** this sets the space for the bottom part below the staff names on the cards*/
+.staff-card h2 { margin-bottom: 0; }
+
+/* I used this colour mostly for the supporting and descriptive informations in the portal*/
+.muted { 
+    color: var(--ashadeofgrey); 
+    font-size: .9rem; }
+
+/*THIS SECTIONS DEALS WITH THE APPERANCE OF THE FORMS, INPUT FIELDS, THE SUCCESSFUL SUBMITTED 
+ * MESSAGES AND THE VALIDATION ERROS*/
+
+/* organizes the form cards and maintain the width*/
+.form-card { 
+    max-width: 720px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 8px; }
+
+/** this centers the form contents*/
+.narrow { max-width: 720px; margin: 0 auto; }
+
+/** this is for styling the labels that are above the form fields*/
+label { 
+    margin-top: 9px; 
+    color: var(--navyblue); 
+    font-weight: 700; }
+
+    /** this is used to style the form layout and its input controls. 
+    Keeps a consistent appearance for the text fields and message boxes*/
+input, textarea { 
+    width: 100%; 
+    padding: 11px 12px; 
+    border: 1px solid #cbd6e2; 
+    border-radius: 6px; 
+    background: white; 
+    color: var(--darkdarkblue); 
+    font: inherit; }
+
+/** this will highlight the form field whenever a user clicks inside of it*/
+input:focus, 
+textarea:focus { 
+    outline: 3px solid rgba(31,95,153,.15); 
+    border-color: var(--theskyisblue); }
+
+/** I added this small feature that resizes the message box by pulling the right bottom corner*/
+/** just a small touch*/
+textarea { 
+    resize: vertical; }
+
+/** this orgnizes the checkbox fields and their related labels so that they aligned beside each other */
+.checkbox-label { 
+    display: flex; 
+    align-items: center; 
+    gap: 9px; 
+    font-weight: 400; }
+
+/**organizes the checkbox size */
+.checkbox-label input { width: auto; }
+
+ /* this is for the validation error color which is red. */
+.error { 
+    display: block; 
+    color: var(--crimson); 
+    font-weight: 600; }
+
+/** this will highlight the errors from the forms in a message box */
+.error-box { 
+    max-width: 720px; 
+    padding: 12px 15px; 
+    margin-bottom: 15px; 
+    border-left: 4px solid var(--crimson); 
+    background: #fff0f1; 
+    color: var(--crimson); }
+
+/** the successful submissions and notices background will be higlighted green */
+.success, 
+.notice { 
+   
+    padding: 14px 17px; 
+    margin: 15px 0; 
+    border-radius: 8px; 
+    background: #e7f6ee; 
+    color: var(--mylastnameisGreen); }
+
+   /** this will give the general notices a different background color from the successful messages*/
+.notice { 
+    background: #eaf1f8; 
+    color: var(--navyblue); }
+
+/**THIS SECTION DEALS WITH ADMIN CONTROLS AND THE TABLE STYLES THAT ARE DISPLAYING RECORDS*/
+
+  /**this is will allow the tables to scroll properly*/
+.table-wrap { 
+   
+    overflow-x: auto; 
+    background: white; 
+    border: 1px solid var(--whiteFortheBorder); 
+    border-radius: 10px; }
+
+ /* this will style the data table and its cells. For example the table width */
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    min-width: 600px; }
+
+    /**this will set the borders and the space for the table headings and the cell informations*/
+th, 
+td { 
+    padding: 13px 15px; 
+    text-align: left; 
+    border-bottom: 1px solid var(--whiteFortheBorder); }
+
+/** this will give the table headings different text and background color*/
+th { 
+    background: #eaf0f6; 
+    color: var(--navyblue); }
+
+/** this organizes the admin action buttons and links*/
+.actions { 
+    display: flex; 
+    align-items: center; 
+    gap: 14px; }
+
+    /**this will organize and keep the action forms aligned with each other*/
+.actions form { display: inline; }
+
+/** this will make a button look like a clickable text link*/
+.link-button { 
+    
+    padding: 0; 
+    border: 0; 
+    background: transparent; 
+    color: var(--theskyisblue); 
+    cursor: pointer; 
+    font: inherit; }
+
+    /** this is the color set for actions like deleting courses etc. */
+.danger-text { 
+    color: var(--crimson); }
+
+    /** this is for the spacing that is between the contact message cards*/
+.message-card { 
+    margin-bottom: 17px; }
+
+
+/**THIS IS SECTION STYLES THE FOOTER OF THE WEBPAGE THAT IS AT THE BOTTOM*/
+
+/**this is for the footer text color, spacing and the background*/
+.site-footer { 
+    
+    padding: 22px 0; 
+    background:  linear-gradient(120deg,  #5a1515, #5a1515, #5a1515, #5a1515, #5a1515, #963d18, #e2ad42); 
+    color: #e2ad42; 
+    text-align: center; 
+    font-size: .85rem; }
+
+    /**sets the spacing around the text displaying in the footer*/
+.site-footer p { margin: 0; }
+
+
+/**THIS LINE OF CODE IS VERY IMPORTANT BECAUSE IT ADJUST THE PORTAL LAYOUT SO THAT IT CAN BE ON SMALLER SCREENS LIKE PHONE SCREENS AND TABLETS*/
+/**THIS IS MOR FOR LIKE A TABLET SIZE SCREEN*/
+
+@media (max-width: 800px) {
+
+    /**organizes the department name and navigation links in the header */
+    .header-inner { 
+        align-items: flex-start; 
+        flex-direction: column; 
+        padding: 17px 0; }
+
+    /* Set the visual layout and appearance for this element or component. */
+    .main-nav { gap: 12px 17px; }
+
+    /** this will organize the spacing for the navigation links for a smaller screen*/
+    .grid.three { 
+        grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+    /**THIS LINE OF CODE IS VERY IMPORTANT BECAUSE IT ADJUST THE PORTAL LAYOUT SO THAT IT CAN BE ON SMALLER SCREENS LIKE PHONE SCREENS AND TABLETS*/
+/**THIS PART IS FOR PHONE SCREENS*/
+
+@media (max-width: 560px) {
+
+        /** this will set the required space around the page contents*/
+    .container { width: min(100% - 26px, 1120px); }
+
+    /** now this will make the the content cards be displayed in a single column on the phone screens*/
+    .grid.three { grid-template-columns: 1fr; }
+
+        /**organize the page headings and actions above each other so it is better displayed on a phone screens.*/
+    .split-heading { 
+        align-items: flex-start; 
+        flex-direction: column; }
+
+    /**this just reduces the main panel corners so it displays better on the phone screen*/
+    .hero { border-radius: 12px; }
+
+        /** this will reduce the space at the top that is around the page content for better phone screen display*/
+    .page-content { padding-top: 25px; }
+}
+
+/** FOR MY STUDENT ICON IN THE HEADER OF MY WEB PORTAL.*/
+/**  im using the (fa-solid fa-user-graduate) which is a student icon with a cap */
+.student-icon {
+    font-size: 40px;
+    color: var(--RichGold);
+    margin-right: 2px;
+    vertical-align: middle;
+    position: relative;
+    top: 7px;
+}
+
+
+/* DOWN THIS SECTION IS WAHT WE ADDED FOR THE MAJOR PROJECT (everything above is from the Assignment 2 stylesheet) **/
+
+/* Email FAB: this is for the floating button at the a bottom right on every page. Its a "Awsome Font Icon from the website" **/
+/* also the general styling for it**/
+.fab {
+    position: fixed;   /* stays on screen while scrolling */
+    right: 18px;     /* distance from the right edge */
+    bottom: 18px;  /* distance from the bottom edge */
+    width: 58px;    /* button width */
+    height: 58px;        /* button height (same = circle) */
+    border-radius: 50%;   /* makes it round */
+    display: flex;  /* centre the icon */
+    align-items: center; /* vertical centre */
+    justify-content: center; /* horizontal centre */
+    background: var(--RichGold); /* gold, matches the portal theme */
+    color: var(--crimson); /* crimson icon */
+    font-size: 1.5rem;   /* icon size */
+    box-shadow: 0 6px 16px rgba(0,0,0,.35); /* floating shadow */
+    z-index: 50;   /* above all other content */
+}
+.fab:hover { background: var(--crimson); color: var(--RichGold); text-decoration: none; } /* hover with the mouse swap colours */
+
+/** Logout button that sits inside the navigation and looks like the nav links */
+.nav-form { display: inline; margin: 0; }  /* here keeps the logout form inline */
+.nav-button { background: transparent; border: 0; color: #e2ad42; font: inherit; font-size: .9rem; cursor: pointer; padding: 8px 14px; border-radius: 5px; } /* looks like a nav link */
+.nav-button:hover { background: #963d18; }  /* this is hover colour */
+
+/** here is the  new social media page. Which will have one card per platform with an embedded feed */
+.social-grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 22px; } /* for the responsive columns */
+.embed-frame { width: 100%; height: 520px; border: 0; background: white; border-radius: 8px; } /* for the iframe feeds */
+
+/** Space at the bottom so the FAB never covers the footer text */
+.site-footer { padding-bottom: 90px; }
+
+/** Alert for flash messages from Laravel (re-uses the A2 success colours) */
+.alert-success { padding: 14px 17px; margin: 15px 0; border-radius: 8px; background: #e7f6ee; color: var(--mylastnameisGreen); }
+
+/** Installed-app (standalone) tweak: keeps the header clear of the phone status bar */
+@media (display-mode: standalone) { .site-header { padding-top: env(safe-area-inset-top); } }
+
+/** I added this after testing the installed app: with the extra Social Media link the menu pushed the brand and made "IT Department" wrap over "Student Portal" */
+.brand { white-space: nowrap; flex-shrink: 0; } /* keeps the brand text on one line and stops the menu from squeezing it */
+.main-nav { justify-content: flex-end; } /* keeps the menu links together on the right side when they wrap onto a second line */
+
+/* This part is for the the email iconc I used at the bottom right of each page.
+The envelope icon I used is from Font Awesome (I got it there, just like the cap icon in my header) and it sits in layouts/portal.blade.php **/
+
+/* stops the flex layout squashing the circle into an oval; I made the button crimson with a gold ring and a gold envelope so it matches the red and yellow theme of the header */
+.fab { flex: 0 0 58px; min-width: 58px; min-height: 58px; padding: 0; background: var(--crimson); color: var(--RichGold); border: 3px solid var(--RichGold); } 
+
+/* I size the envelope at 28px and pin it with inset 0 and margin auto so it sits exactly in the middle of the circle, even in the installed app window where flex centring looked off */
+
+.fab-icon { position: absolute; inset: 0; margin: auto; width: 28px; height: 28px; display: block; } 
+
+.fab:hover .fab-icon { transform: scale(1.1); } /* this will give the envelope grow animation when you slightly hover over it */
+
+.fab-icon { transition: transform .15s ease; } /* this makes the grow animation looks more smooth instead of just getting bigger it transitions nice */
+
+.fab:hover { background: var(--RichGold); color: var(--crimson); border-color: var(--crimson); } /* for whenyou on hover the colors are gold button, crimson envelope and ring */

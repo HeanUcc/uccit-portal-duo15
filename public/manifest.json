@@ -1,0 +1,21 @@
+{
+    "name": "UCC IT Portal",
+    "short_name": "UCC IT",
+    "background_color": "#f3f6fa",
+    "display": "standalone",
+    "description": "UCC Department of Information Technology portal.",
+    "theme_color": "#5a1515",
+    "start_url": "/",
+    "icons": [
+        {
+            "src": "logo-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "logo-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
