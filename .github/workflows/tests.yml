@@ -1,0 +1,51 @@
+# This file is my GitHub check for the portal; I trimmed the starter kit version so it only runs my own PortalTest tests.
+name: tests # this is the name that shows up in the Actions tab on GitHub
+
+on: # I list when I want this check to run
+  push: # I want it to run on every push
+    branches:
+      - main # but only on my main branch
+  pull_request: # and also when a pull request is opened
+
+permissions:
+  contents: read # I only let this check read my code, it never writes anything
+
+jobs:
+  ci: # this is my one job
+    runs-on: ubuntu-latest # I run it on a fresh Linux machine that GitHub gives me
+
+    steps:
+      - name: Checkout code # I download my repository onto the machine
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # I do not keep any login details on the machine
+
+      - name: Setup PHP # I install the same PHP version the starter kit used
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.5' # same PHP version as before, it already worked in the earlier runs
+          tools: composer:v2 # I need Composer to install Laravel
+          coverage: none # I do not need code coverage reports
+
+      - name: Install PHP packages # I install the Laravel packages (the vendor folder is not on GitHub)
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Setup Node # I install Node because the leftover Breeze login pages are built with Vite
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22' # same Node version as the starter kit, it already worked in the earlier runs
+
+      - name: Install JavaScript packages # I install the node_modules folder (it is not on GitHub either)
+        run: npm ci
+
+      - name: Build assets # I build the CSS and JS files into public/build so the Vite manifest exists for the tests
+        run: npm run build
+
+      - name: Prepare environment file # I make a .env from the example file because .env is never uploaded
+        run: cp .env.example .env
+
+      - name: Generate app key # I create the app key that Laravel needs to run
+        run: php artisan key:generate
+
+      - name: Run my tests # I run only my own PortalTest tests, no style check
+        run: php artisan test
