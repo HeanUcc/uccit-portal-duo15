@@ -12,7 +12,7 @@
 <section class="page-heading"> <!-- page heading block -->
     <p class="eyebrow">Team work makes the dream work</p> <!-- small label -->
     <h1>Faculty &amp; Staff Directory</h1> <!-- main heading -->
-    <p>Feel free to contact departmental team members using the details below.</p> 
+    <p>Feel free to contact our departmental team members using the details below.</p> 
 
 </section> 
 
