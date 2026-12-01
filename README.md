@@ -28,23 +28,40 @@ caching strategies.
 
 Tools/Platforms used in project:
 
-Phoenix Code, PowerShell Terminal, XAMPP (Apache + MySQL), phpMyAdmin, Composer, Laravel + Laravel Breeze (Blade),
-erag/laravel-pwa, Git and GitHub, Chrome/Edge DevTools.
+Phoenix Code, VS Code, PowerShell Terminal, XAMPP (Apache + MySQL), phpMyAdmin, Composer, Laravel + Laravel Breeze (Blade), erag/laravel-pwa, Git and GitHub, Chrome/Edge DevTools.
 
 |----------------------------------------------------------------------------------------------------------------------|
 
 Setup steps:
 
-/1. composer install
-/2. Copy .env.example to .env and set: DB\_CONNECTION=mysql, DB\_HOST=127.0.0.1, DB\_PORT=3306,
+/1.Creating the empty database itportal_laravel database on pHpMyAdmin
+
+/.2Install Git Hub
+
+/3. composer install
+
+/4. Copy .env.example to .env and set: DB\_CONNECTION=mysql, DB\_HOST=127.0.0.1, DB\_PORT=3306,
 DB\_DATABASE=itportal\_laravel, DB\_USERNAME=root, DB\_PASSWORD= (empty on XAMPP).
-Create the empty database itportal\_laravel in phpMyAdmin first.
-/3. php artisan key:generate
-/4. php artisan migrate --seed
-/5. php artisan storage:link
-/6. npm install \&\& npm run build   (this only styles the Breeze login page)
-/7. php artisan erag:update-manifest
-/8. php artisan serve   then open http://localhost:8000
+
+/5. php artisan key:generate
+
+/6. php artisan migrate --seed
+
+/7. php artisan storage:link
+
+/8. npm install \&\& npm run build   (this only styles the Breeze login page)
+
+/9. php artisan erag:update-manifest
+
+/10. php artisan serve   then open http://localhost:8000
+
+/11.Installing npm and npm run build
+
+/12.Setting up php artisan erag: update-manifest
+
+/13.php artisan serve
+
+/14.Push to Git Hub
 
 |----------------------------------------------------------------------------------------------------------------------|
 
@@ -55,23 +72,49 @@ Password          Duoportal2026!
 
 |----------------------------------------------------------------------------------------------------------------------|
 
-
-
 Due (15) Project Contribution Table:
 
-|Duo Members|Project Contributions|
-|-|-|
-|Hean Green|Migrations, models, seeders, public pages (home, directory, courses, admissions, social, contact),|
-||Blade layout, css/portal.css, README.md, GitHub repository setup|
-|-------------|---------------------------------------------------------------------------------------------------------|
-|Soneka Upha|Breeze authentication, admin controllers (courses resource controller, staff with Storage, messages),|
-||Form Requests, /api/courses, PWA setup (config/pwa.php, icons, offline page, service worker caching)|
-|-------------|---------------------------------------------------------------------------------------------------------|
-|Both|Testing, troubleshooting and screenshots|
+| Duo Members |                                   Project Contributions                                                |
+|-------------|--------------------------------------------------------------------------------------------------------|
+| Hean Green  |  Breeze authentication, admin controllers (courses resource controller, staff with Storage, messages)           
+|             | 
+|             |  Blade layout, css/portal.css, README.md, GitHub repository setup
+|             |
+|             |  Form Requests, /api/courses, PWA setup (config/pwa.php, icons, offline page, service worker caching)
+|             | 
+|             |  Creating the Laravel project with Breeze starter kit
+|             |
+|             |  Rigorous Commenting on all Code files        
+|             | 
+|             |  The manifest, icons and the logo
+|             | 
+|             |  All code structure and layout
+|             | 
+|             |  Imported databse to phpMyAdmin
+|             |
+|-------------|--------------------------------------------------------------------------------------------------------|
+| Soneka Upha |  Migrations, models, seeders, public pages (home, directory, courses, admissions, social, contact),
+|             | 
+|             |  Rigorous Commenting on all Code files
+|             | 
+|             |  Choosing the sample staff photos for the seeder folder
+|             | 
+|             |  Project Cloning
+|             | 
+|             |  Screenshots
+|-------------|--------------------------------------------------------------------------------------------------------|  
+| Both        | Testing and troubleshooting. 
 
 |----------------------------------------------------------------------------------------------------------------------|
 
 AI Use Statement:
+
+AI was used as a guidance tool for this project. It was used to explain how to setup and structure the full project files,
+explain how to put together each part of the code, how to convert Assignment 2 data and styling into Laravel, give examples, and also explain the project setup steps. AI was also used to explain how to do the full github setup, and how to use terminal for all the necessary prompts. In addition to this, AI tools (for example, ChatGPT, Copilot or Gemini) was used to generate ideas, plan project tasks, give feedback on the README language, explain Laravel and PWA concepts, and draft or debug the PHP, Blade, JavaScript and configuration for this project.
+
+|----------------------------------------------------------------------------------------------------------------------|
+
+Full AI Prompt Log:
 
 Transcript: ChatGPT chat on setting up the Laravel and PWA project
 Me:
@@ -4329,14 +4372,6 @@ You can also use separate branches for larger features, but for a small two-pers
 My recommendation: Since you previously had GitHub problems, have your partner complete the cloning process first and confirm that they can successfully run the Laravel project locally before making changes. Then have them make one small test change, commit it and push it to confirm their access works.
 
 
-AI was used as a guidance tool for this project. It was used to explain how to setup and structure the full project files,
-explain how to put together each part of the code, how to convert Assignment 2 data and styling into Laravel, and also list setup steps.
-AI was also used to explain how to do the full github setup, and how to use terminal for all the necessary prompts.
-
-Full AI Prompt Log:
-
-(Paste your prompts to the AI here.)
-
 |----------------------------------------------------------------------------------------------------------------------|
 
 Duo (15) Members Certification Statement:
@@ -4350,7 +4385,7 @@ Electronic Signature: H.Green
 
 Name: Hean Green
 
-Date: November 30, 2026
+Date: December 01, 2026
 
 (Duo Member 2)
 
@@ -4361,5 +4396,5 @@ Electronic Signature: S.Upha
 
 Name: Soneka Upha
 
-Date: November 30, 2026
+Date: November 01, 2026
 
