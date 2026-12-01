@@ -8,7 +8,9 @@ Duo Members \& Student ID#:
 Hean Green ID#-20241397
 Soneka Upha ID#-20245945
 
-GitHub repository URL: PASTE THE LINK
+GitHub repository URL: 
+
+https://github.com/HeanUcc/uccit-portal-duo15
 
 |----------------------------------------------------------------------------------------------------------------------|
 
